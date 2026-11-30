@@ -78,6 +78,7 @@ label{display:block;margin:10px 0 5px;color:var(--texto);font-weight:700}
 .task-help{font-size:13px;margin-top:22px}
 /* Tablet: ajusta a orientação de elementos horizontais para vertical abaixo de 1200px */
 @media (max-width:1199.98px) {
+ .service-grid > .col-md-4{width:100%}
  .settings-grid{grid-template-columns:1fr}
  .task-toolbar{align-items:flex-start;flex-direction:column}
  .intro{padding:50px 0 42px}
