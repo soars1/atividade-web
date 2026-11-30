@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TechPoint — projeto acadêmico fictício com Bootstrap 5, temas personalizados e lista de tarefas.">
+  <title>Lista de tarefas | TechPoint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+  <script src="js/preferencias.js" defer></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script><script src="js/tarefas.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html">TechPoint</a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link" href="servicos.html">Serviços</a>
+        <a class="nav-link" href="preferencias.html">Personalizar</a>
+        <a class="nav-link active" href="tarefas.html" aria-current="page">Tarefas</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="conteudo">
+    <section class="intro">
+      <p class="eyebrow">TechPoint · Organizador</p>
+      <h1>Lista de tarefas.</h1>
+      <p class="lead">Inclua, consulte, edite e exclua tarefas. Os dados são fornecidos pelo backend Java disponibilizado pelo professor.</p>
+    </section>
+    
+<section class="content-section task-panel" aria-labelledby="tarefas-titulo">
+  <h2 id="tarefas-titulo">Organize suas atividades</h2>
+  <p>A lista usa jQuery e AJAX para conversar com o webservice de tarefas.</p>
+  <form id="form-tarefa">
+    <label for="nova-tarefa">Nova tarefa</label>
+    <div class="task-input-row">
+      <input class="form-control" id="nova-tarefa" name="texto" type="text" maxlength="250" required placeholder="Ex.: revisar o trabalho">
+      <button class="btn btn-primary" id="btn-adicionar" type="submit">Adicionar</button>
+    </div>
+  </form>
+  <div class="task-toolbar">
+    <h3>Tarefas cadastradas</h3>
+    <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-atualizar">Atualizar lista</button>
+  </div>
+  <p id="status-tarefas" role="status" aria-live="polite" class="status-message">Carregando tarefas...</p>
+  <ul id="lista-tarefas" class="task-list" aria-label="Tarefas cadastradas"></ul>
+  <p class="task-help">Para usar a lista, execute o webservice do professor e sirva este frontend no mesmo endereço do servidor (veja o README).</p>
+</section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <span>TechPoint · Trabalho acadêmico de Programação Web</span>
+      <a href="preferencias.html">Personalizar aparência</a>
+    </div>
+  </footer>
+</body>
+</html>

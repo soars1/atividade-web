@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TechPoint — projeto acadêmico fictício com Bootstrap 5, temas personalizados e lista de tarefas.">
+  <title>Personalizar | TechPoint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+  <script src="js/preferencias.js" defer></script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html">TechPoint</a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="index.html">Início</a>
+        <a class="nav-link" href="servicos.html">Serviços</a>
+        <a class="nav-link active" href="preferencias.html" aria-current="page">Personalizar</a>
+        <a class="nav-link" href="tarefas.html">Tarefas</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="conteudo">
+    <section class="intro">
+      <p class="eyebrow">TechPoint · Aparência</p>
+      <h1>Personalize o site.</h1>
+      <p class="lead">Escolha uma paleta e uma fonte. As alterações aparecem imediatamente nas quatro páginas e ficam salvas neste navegador.</p>
+    </section>
+    
+<section class="content-section" aria-labelledby="configuracao-titulo">
+  <h2 id="configuracao-titulo">Escolha a aparência</h2>
+  <p>As preferências são armazenadas no seu navegador com <code>localStorage</code>.</p>
+  <div class="settings-grid">
+    <div class="setting-box">
+      <label for="paleta">Paleta de cores (12 opções)</label>
+      <select class="form-select preference-select" id="paleta">
+        <option value="petroleo">Azul-petróleo</option><option value="oliva">Verde-oliva</option><option value="ocre">Ocre</option>
+        <option value="vinho">Vinho</option><option value="terracota">Terracota</option><option value="floresta">Floresta</option>
+        <option value="indigo">Índigo</option><option value="marinho">Azul-marinho</option><option value="ameixa">Ameixa</option>
+        <option value="coral">Coral</option><option value="grafite">Grafite</option><option value="turquesa">Turquesa</option>
+      </select>
+      <p id="estado-preferencia" class="status-message" role="status" aria-live="polite"></p>
+    </div>
+    <div class="setting-box">
+      <label for="fonte">Fonte do site</label>
+      <select class="form-select preference-select" id="fonte">
+        <option value="mista">Source Sans 3 no texto e Georgia nos títulos</option>
+        <option value="serifada">Georgia</option><option value="sem-serifa">Source Sans 3</option>
+      </select>
+      <p id="estado-fonte" class="status-message" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="preview-box">
+    <p class="eyebrow">Prévia do tema</p><h3>Um site que combina com você.</h3>
+    <p>Observe as cores, os botões e a fonte. Atualize a página para verificar a persistência.</p>
+    <a class="btn btn-primary" href="servicos.html">Conhecer serviços</a>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <span>TechPoint · Trabalho acadêmico de Programação Web</span>
+      <a href="preferencias.html">Personalizar aparência</a>
+    </div>
+  </footer>
+</body>
+</html>
