@@ -6,7 +6,7 @@
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>4.0.2</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath/> 
 	</parent>
 	<groupId>com.example</groupId>
 	<artifactId>todo_list</artifactId>
@@ -70,7 +70,7 @@
             <resource>
                 <directory>src/main/resources</directory>
             </resource>
-            <!-- HTML, CSS e JS do projeto entram no JAR do Spring Boot. -->
+            
             <resource>
                 <directory>${project.basedir}</directory>
                 <targetPath>static</targetPath>
