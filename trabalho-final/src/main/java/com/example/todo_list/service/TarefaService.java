@@ -37,8 +37,8 @@ public class TarefaService {
 
     public Tarefa criarTarefa(Tarefa tarefa) {
         tarefa.setId(null);
-        // tarefa.setCreatedAt(LocalDateTime.now());
-        // tarefa.setUpdatedAt(LocalDateTime.now());
+
+
         return tarefaRepository.save(tarefa);
     }
 
@@ -53,7 +53,7 @@ public class TarefaService {
         Tarefa tarefaExistente = tarefaRepository.findById(tarefa.getId())
                 .orElseThrow(() -> new NoSuchElementException("Tarefa não encontrada com ID: " + tarefa.getId()));
         tarefaExistente.setTexto(tarefa.getTexto());
-        // tarefaExistente.setUpdatedAt(LocalDateTime.now());
+
         tarefaRepository.save(tarefaExistente);
         return tarefaExistente;
     }
