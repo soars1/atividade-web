@@ -13,7 +13,6 @@ public class ErroDTO {
         this.dataHora = LocalDateTime.now();
     }
 
-    // Getters
     public int getStatus() { return status; }
     public String getMensagem() { return mensagem; }
     public LocalDateTime getDataHora() { return dataHora; }
