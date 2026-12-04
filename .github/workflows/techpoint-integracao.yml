@@ -1,0 +1,52 @@
+name: TechPoint - integração com TODO List
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'trabalho-final/**'
+      - '.github/workflows/techpoint-integracao.yml'
+  pull_request:
+    paths:
+      - 'trabalho-final/**'
+      - '.github/workflows/techpoint-integracao.yml'
+  workflow_dispatch:
+
+jobs:
+  integracao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: trabalho-final/pom.xml
+      - name: Compilar o backend e empacotar frontend
+        working-directory: trabalho-final
+        run: bash ./mvnw -B -ntp -DskipTests package
+      - name: Inicializar servidor Spring Boot
+        working-directory: trabalho-final
+        run: |
+          java -jar target/todo_list-0.0.1-SNAPSHOT.jar > spring.log 2>&1 &
+          echo $! > spring.pid
+          for tentativa in $(seq 1 90); do
+            if curl -fsS http://localhost:8080/tarefas > /dev/null; then
+              echo "Servidor iniciado"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat spring.log
+          exit 1
+      - name: Verificar HTML, CSS, JS e CRUD da API
+        working-directory: trabalho-final
+        run: python3 testes/verificar_integracao.py
+      - name: Logs em caso de falha
+        if: failure()
+        working-directory: trabalho-final
+        run: test ! -f spring.log || tail -n 180 spring.log
