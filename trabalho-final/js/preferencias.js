@@ -1,4 +1,4 @@
-/* Preferências compartilhadas entre as quatro páginas */
+
 const temas = ['petroleo','oliva','ocre','vinho','terracota','floresta','indigo','marinho','ameixa','coral','grafite','turquesa'];
 const fontes = ['mista','serifada','sem-serifa'];
 const seletorCor = document.getElementById('paleta');
