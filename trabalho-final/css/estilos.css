@@ -1,4 +1,4 @@
-/* TechPoint — visual preservado e ampliado para quatro páginas */
+
 :root {
  --fundo:#f3f0e8; --texto:#171713; --texto-suave:#514c43;
  --linha:#d5d0c5; --destaque:#006783; --fundo-card:#fffefa;
@@ -76,14 +76,14 @@ label{display:block;margin:10px 0 5px;color:var(--texto);font-weight:700}
 .task-empty{color:var(--texto-suave);padding:20px 0}
 .status-error{color:#ae2738}
 .task-help{font-size:13px;margin-top:22px}
-/* Tablet: ajusta a orientação de elementos horizontais para vertical abaixo de 1200px */
+
 @media (max-width:1199.98px) {
  .service-grid > .col-md-4{width:100%}
  .settings-grid{grid-template-columns:1fr}
  .task-toolbar{align-items:flex-start;flex-direction:column}
  .intro{padding:50px 0 42px}
 }
-/* Smartphone: ajusta bordas, espaçamento, fontes e orientação abaixo de 600px */
+
 @media (max-width:599.98px) {
  body{font-size:16px}
  .header-content,.footer-content{align-items:flex-start;flex-direction:column;justify-content:center}
