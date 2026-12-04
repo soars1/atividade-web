@@ -1,6 +1,4 @@
-/* Lista de tarefas ligada ao webservice fornecido pelo professor.
-   Rotas: GET/POST /tarefas; PUT/DELETE /tarefas/{id}.
-   jQuery implementa as requisições AJAX. */
+
 $(function () {
   const api = '/tarefas';
   const $lista = $('#lista-tarefas');
@@ -34,7 +32,6 @@ $(function () {
     }
     tarefas.forEach((tarefa) => {
       const $item = $('<li>').addClass('task-item').attr('data-id', tarefa.id);
-      // .text() escreve texto puro, sem interpretar HTML digitado pelo usuário.
       $item.append($('<p>').addClass('task-text').text(tarefa.texto));
       const $acoes = $('<div>').addClass('task-actions');
       $acoes.append(botao('Editar', 'btn-outline-secondary', () => editar(tarefa)));
