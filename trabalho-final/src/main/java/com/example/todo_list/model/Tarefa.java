@@ -21,17 +21,14 @@ public class Tarefa {
     @Column(nullable = false)
     private String texto;
 
-// --- DATAS AUTOMÁTICAS ---
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    // Antes de salvar pela primeira vez
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
     }
 
-    // Antes de atualizar qualquer dado
     @PreUpdate
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
